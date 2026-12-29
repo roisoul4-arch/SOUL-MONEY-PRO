@@ -2,11 +2,14 @@
 :root {
   --background: #071426;
   --surface: #102442;
+  --surface-light: #173354;
   --primary: #087de0;
   --electric: #26a8ff;
+  --success: #35d6a0;
+  --danger: #ff647c;
   --text: #ffffff;
   --muted: #a9bdd5;
-  --success: #35d6a0;
+  --border: #294968;
 }
 
 * {
@@ -20,110 +23,342 @@ body {
   font-family: Arial, sans-serif;
 }
 
-header {
-  padding: 25px 18px;
-  background: linear-gradient(135deg, #10294a, #071426);
-  border-bottom: 1px solid #24466b;
+.topbar {
+  background: linear-gradient(120deg, #10294a, #071426);
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
 }
 
-header h2 {
-  margin-bottom: 5px;
+.topbar h2 {
+  margin: 0;
   letter-spacing: 1px;
 }
 
-header span {
+.topbar h2 span {
   color: var(--electric);
 }
 
-header p {
+.topbar p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.version {
+  background: var(--primary);
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  padding: 18px;
+}
+
+.welcome {
+  margin: 15px 0 25px;
+}
+
+.welcome h1 {
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.welcome p,
+.muted {
   color: var(--muted);
   font-size: 14px;
 }
 
-main {
-  width: 100%;
-  max-width: 650px;
-  margin: auto;
-  padding: 16px;
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
-.balance,
-.panel {
+.card {
   background: var(--surface);
   padding: 20px;
   margin-bottom: 18px;
-  border: 1px solid #24466b;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 8px 25px #00000025;
+  box-shadow: 0 8px 25px #00000020;
 }
 
-.balance h1 {
+.card h3 {
+  margin-top: 0;
+}
+
+.card > p:first-child {
+  color: var(--muted);
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #123c68, #102442);
+}
+
+.balance-card h2 {
   color: var(--electric);
-  font-size: 32px;
+  font-size: 29px;
   overflow-wrap: anywhere;
 }
 
-.stats {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 25px;
+.balance-card span {
+  color: var(--muted);
+  font-size: 12px;
 }
 
-.stats strong {
-  display: block;
-  margin-top: 8px;
+.summary-grid .card h2 {
+  overflow-wrap: anywhere;
+  font-size: 21px;
+}
+
+.income-color {
   color: var(--success);
 }
 
+.expense-color {
+  color: var(--danger);
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 input,
-select,
-button {
+select {
   display: block;
   width: 100%;
   padding: 14px;
-  margin: 12px 0;
+  margin-top: 7px;
+  background: var(--background);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 9px;
-  border: 1px solid #315174;
-  background: #071426;
-  color: white;
   font-size: 16px;
 }
 
 button {
-  background: var(--primary);
-  border: none;
-  font-weight: bold;
   cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  border: 0;
+  border-radius: 9px;
+  padding: 14px;
+}
+
+.primary-btn,
+.secondary-btn {
+  width: 100%;
+  margin-top: 18px;
+  color: white;
+  background: var(--primary);
+}
+
+.secondary-btn {
+  background: var(--surface-light);
+  border: 1px solid var(--electric);
 }
 
 button:active {
   transform: scale(0.98);
 }
 
+.chart {
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  gap: 12px;
+  height: 190px;
+  padding: 15px 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.chart-month {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 8px;
+}
+
+.bars {
+  height: 145px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+}
+
+.bar {
+  width: min(18px, 40%);
+  min-height: 2px;
+  border-radius: 5px 5px 0 0;
+}
+
+.income-bar {
+  background: var(--success);
+}
+
+.expense-bar {
+  background: var(--danger);
+}
+
+.month-label {
+  font-size: 11px;
+  color: var(--muted);
+  padding-bottom: 8px;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 22px;
+  margin-top: 15px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.income-dot {
+  background: var(--success);
+}
+
+.expense-dot {
+  background: var(--danger);
+}
+
+.savings-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 20px 0 12px;
+  font-size: 13px;
+}
+
+.progress-track {
+  background: var(--background);
+  border-radius: 20px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--primary), var(--success));
+  height: 100%;
+  width: 0%;
+  border-radius: 20px;
+  transition: width 0.3s;
+}
+
+.category-row {
+  margin: 15px 0;
+}
+
+.category-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.category-track {
+  background: var(--background);
+  height: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.category-fill {
+  background: var(--electric);
+  height: 100%;
+  border-radius: 10px;
+}
+
+.history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.history-heading span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .transaction {
-  padding: 12px 0;
-  border-bottom: 1px solid #315174;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .transaction p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.transaction-amount {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.delete-btn {
+  display: block;
+  background: transparent;
+  color: var(--danger);
+  padding: 5px 0;
+  font-size: 12px;
+  text-align: right;
 }
 
 footer {
   text-align: center;
   padding: 25px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 
-@media (max-width: 400px) {
-  .balance h1 {
-    font-size: 26px;
+@media (max-width: 600px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
   }
 
-  .stats {
-    font-size: 13px;
+  .balance-card h2 {
+    font-size: 27px;
+  }
+
+  .container {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 16px;
   }
 }
