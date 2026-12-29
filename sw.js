@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "soul-money-v1";
+const CACHE_NAME = "soul-money-v2";
 
 const FILES = [
   "./",
@@ -15,7 +15,6 @@ self.addEventListener("install", event => {
       cache.addAll(FILES)
     )
   );
-
   self.skipWaiting();
 });
 
@@ -29,7 +28,6 @@ self.addEventListener("activate", event => {
       )
     )
   );
-
   self.clients.claim();
 });
 
@@ -38,7 +36,9 @@ self.addEventListener("fetch", event => {
 
   event.respondWith(
     caches.match(event.request).then(cached => {
-      return cached || fetch(event.request);
+      if (cached) return cached;
+
+      return fetch(event.request);
     })
   );
 });
