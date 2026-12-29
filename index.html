@@ -2,79 +2,149 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <link rel="manifest" href="manifest.json">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071426">
-  <title>SOUL MONEY PRO</title>
+  <meta name="description" content="SOUL MONEY PRO : gestion intelligente de vos finances en FCFA.">
+  <title>SOUL MONEY PRO V2</title>
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <h2>SOUL MONEY <span>PRO</span></h2>
-    <p>Votre gestion financière intelligente</p>
+  <header class="topbar">
+    <div>
+      <h2>SOUL MONEY <span>PRO</span></h2>
+      <p>Votre intelligence financière</p>
+    </div>
+    <div class="version">V2.0</div>
   </header>
 
-  <main>
-    <section class="balance">
-      <p>Solde disponible</p>
-      <h1 id="balance">0 FCFA</h1>
+  <main class="container">
 
-      <div class="stats">
-        <div>
-          Revenus
-          <strong id="income">0 FCFA</strong>
-        </div>
-        <div>
-          Dépenses
-          <strong id="expense">0 FCFA</strong>
-        </div>
+    <section class="welcome">
+      <h1>Tableau de bord</h1>
+      <p>Bienvenue dans votre espace financier.</p>
+    </section>
+
+    <section class="summary-grid">
+      <article class="card balance-card">
+        <p>Solde disponible</p>
+        <h2 id="balance">0 FCFA</h2>
+        <span>Revenus - Dépenses</span>
+      </article>
+
+      <article class="card">
+        <p>Revenus totaux</p>
+        <h2 class="income-color" id="income">0 FCFA</h2>
+      </article>
+
+      <article class="card">
+        <p>Dépenses totales</p>
+        <h2 class="expense-color" id="expense">0 FCFA</h2>
+      </article>
+    </section>
+
+    <section class="card">
+      <h3>Nouvelle opération</h3>
+
+      <form id="transactionForm">
+        <label for="description">Description</label>
+        <input id="description" maxlength="80"
+          placeholder="Ex : Vente, transport..." required>
+
+        <label for="amount">Montant en FCFA</label>
+        <input id="amount" type="number"
+          min="1" step="1" placeholder="Ex : 5000" required>
+
+        <label for="type">Type d'opération</label>
+        <select id="type">
+          <option value="income">Revenu</option>
+          <option value="expense">Dépense</option>
+        </select>
+
+        <label for="category">Catégorie</label>
+        <select id="category">
+          <option value="Commerce">Commerce</option>
+          <option value="Salaire">Salaire</option>
+          <option value="Transport">Transport</option>
+          <option value="Nourriture">Nourriture</option>
+          <option value="Factures">Factures</option>
+          <option value="Santé">Santé</option>
+          <option value="Éducation">Éducation</option>
+          <option value="Autre">Autre</option>
+        </select>
+
+        <button class="primary-btn" type="submit">
+          + Enregistrer l'opération
+        </button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Analyse financière</h3>
+      <p class="muted">Comparaison des revenus et dépenses des six derniers mois.</p>
+      <div id="chart" class="chart"></div>
+      <div class="chart-legend">
+        <span><i class="dot income-dot"></i> Revenus</span>
+        <span><i class="dot expense-dot"></i> Dépenses</span>
       </div>
     </section>
 
-    <section class="panel">
-      <h3>Nouvelle opération</h3>
+    <section class="card">
+      <h3>Objectif d'épargne</h3>
+      <p class="muted">Définissez votre objectif financier.</p>
 
-      <input id="description"
-        placeholder="Description">
+      <label for="savingsGoal">Objectif en FCFA</label>
+      <input id="savingsGoal" type="number" min="0"
+        step="1" placeholder="Ex : 100000">
 
-      <input id="amount"
-        type="number" min="1"
-        placeholder="Montant en FCFA">
-
-      <select id="type">
-        <option value="income">Revenu</option>
-        <option value="expense">Dépense</option>
-      </select>
-
-      <button onclick="addTransaction()">
-        Enregistrer
+      <button id="saveGoal" class="secondary-btn" type="button">
+        Enregistrer mon objectif
       </button>
+
+      <div class="savings-info">
+        <span>Solde positif disponible</span>
+        <strong id="savedAmount">0 FCFA</strong>
+      </div>
+
+      <div class="progress-track">
+        <div id="savingsProgress" class="progress-bar"></div>
+      </div>
+
+      <p id="savingsText" class="muted">Aucun objectif défini.</p>
     </section>
 
-    <section class="panel">
-      <h3>Historique des opérations</h3>
-      <div id="history">Aucune opération</div>
+    <section class="card">
+      <h3>Répartition des dépenses</h3>
+      <div id="categories"></div>
     </section>
+
+    <section class="card">
+      <div class="history-heading">
+        <h3>Historique des opérations</h3>
+        <span id="transactionCount">0 opération</span>
+      </div>
+      <div id="history">Aucune opération enregistrée.</div>
+    </section>
+
   </main>
 
   <footer>
-    © 2026 SOUL TECHNOLOGY
+    <strong>SOUL TECHNOLOGY</strong>
+    <p>© 2026 SOUL MONEY PRO — V2.0</p>
   </footer>
 
   <script src="app.js"></script>
-  
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(error => {
-        console.error("Erreur PWA :", error);
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(error => console.error("Erreur PWA :", error));
       });
-  });
-}
-</script>
-  
+    }
+  </script>
+
 </body>
 </html>
